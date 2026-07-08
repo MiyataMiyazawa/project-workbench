@@ -1,0 +1,40 @@
+{
+  "roots": [
+    {
+      "path": "C:\\Users\\USER",
+      "maxDepth": 1
+    },
+    {
+      "path": "C:\\Users\\USER\\Downloads",
+      "maxDepth": 1
+    }
+  ],
+  "metadataFiles": [
+    "project-status.json",
+    "project-status.yaml",
+    "project-status.yml"
+  ],
+  "excludeNames": [
+    ".git",
+    ".github",
+    ".next",
+    ".venv",
+    ".vscode",
+    "AppData",
+    "Contacts",
+    "Documents",
+    "Favorites",
+    "Links",
+    "Music",
+    "OneDrive",
+    "Pictures",
+    "Saved Games",
+    "Searches",
+    "Videos",
+    "node_modules",
+    "public",
+    "src",
+    "workbench"
+  ],
+  "outputFile": "registry/projects.json"
+}

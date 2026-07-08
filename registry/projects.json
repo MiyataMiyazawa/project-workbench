@@ -1,0 +1,351 @@
+{
+  "generatedAt": "2026-07-08T03:35:19.400Z",
+  "projectCount": 4,
+  "projects": [
+    {
+      "schemaVersion": 1,
+      "id": "anime-tracker",
+      "name": "Anime Tracker",
+      "kind": "web-app",
+      "stage": "usable",
+      "summary": "月別の視聴進捗、話数、視聴時間を管理するオフラインファーストPWA。",
+      "description": "Next.js、Dexie、Firebase、Gemini API を使ったアニメ視聴管理アプリ。ホーム、コレクション、統計、追加、詳細、編集ページがある。",
+      "platforms": [
+        "web",
+        "pwa",
+        "mobile"
+      ],
+      "tags": [
+        "nextjs",
+        "pwa",
+        "anime",
+        "tracker",
+        "firebase",
+        "dexie"
+      ],
+      "usage": {
+        "primaryMode": "ローカルまたはVercel上でブラウザ/PWAとして使う。",
+        "entrypoints": [
+          {
+            "label": "Home",
+            "kind": "url",
+            "target": "http://localhost:3000/"
+          },
+          {
+            "label": "Stats",
+            "kind": "url",
+            "target": "http://localhost:3000/stats"
+          },
+          {
+            "label": "Project README",
+            "kind": "path",
+            "target": "README.md"
+          }
+        ],
+        "quickStart": [
+          "npm install",
+          ".env.local に Firebase と Gemini の環境変数を入れる",
+          "npm run dev",
+          "ブラウザで http://localhost:3000 を開く"
+        ],
+        "commands": [
+          {
+            "label": "開発サーバー",
+            "command": "npm run dev"
+          },
+          {
+            "label": "Lint",
+            "command": "npm run lint"
+          },
+          {
+            "label": "本番ビルド",
+            "command": "npm run build"
+          }
+        ]
+      },
+      "development": {
+        "currentState": "機能説明と技術スタックがREADMEにまとまっており、実運用寄りのPWAとして使える状態。クラウド同期とAI補助の両方を含む。",
+        "nextStep": "再開時に、現在手を入れたい画面や同期まわりの改善タスクをこのファイルへ追記する。"
+      },
+      "links": [
+        {
+          "label": "README",
+          "kind": "path",
+          "target": "README.md"
+        },
+        {
+          "label": "Home page",
+          "kind": "path",
+          "target": "src/app/page.tsx"
+        },
+        {
+          "label": "Stats page",
+          "kind": "path",
+          "target": "src/app/stats/page.tsx"
+        }
+      ],
+      "sourcePathLabel": "anime-tracker",
+      "metadataUpdatedAt": "2026-07-07T16:38:31.285Z",
+      "hasGitHubRepo": true,
+      "repoUrl": "https://github.com/MiyataMiyazawa/anime-tracker",
+      "visibility": "public",
+      "git": {
+        "available": true,
+        "branch": "master",
+        "dirty": true,
+        "lastCommitAt": "2026-06-21T16:32:04Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "realesrgan-local",
+      "name": "Real-ESRGAN Local Setup",
+      "kind": "local-tool",
+      "stage": "usable",
+      "summary": "Googleフォトから落とした画像をローカルで高画質化するための Windows 用セットアップ。",
+      "description": "Real-ESRGAN の Python 実行環境をローカルに用意し、写真用・アニメ用の起動スクリプトで処理できるようにした。",
+      "platforms": [
+        "windows",
+        "local-tool"
+      ],
+      "tags": [
+        "python",
+        "realesrgan",
+        "image-upscale",
+        "windows",
+        "gpu"
+      ],
+      "usage": {
+        "primaryMode": "input フォルダへ画像を置き、cmd ランチャーをダブルクリックして処理する。",
+        "entrypoints": [
+          {
+            "label": "写真向けランチャー",
+            "kind": "path",
+            "target": "run-photo.cmd"
+          },
+          {
+            "label": "アニメ向けランチャー",
+            "kind": "path",
+            "target": "run-anime.cmd"
+          },
+          {
+            "label": "セットアップメモ",
+            "kind": "path",
+            "target": "README-LOCAL.md"
+          }
+        ],
+        "quickStart": [
+          "input に画像を入れる",
+          "run-photo.cmd か run-anime.cmd をダブルクリックする",
+          "output-photo か output-anime を確認する"
+        ],
+        "commands": [
+          {
+            "label": "写真向けCLI実行",
+            "command": ".\\.venv\\Scripts\\python.exe .\\run_realesrgan.py --preset photo"
+          },
+          {
+            "label": "アニメ向けCLI実行",
+            "command": ".\\.venv\\Scripts\\python.exe .\\run_realesrgan.py --preset anime --tile 256"
+          }
+        ]
+      },
+      "development": {
+        "currentState": "RTX 3070 Laptop GPU 上で写真用とアニメ用の両方を検証済み。初回モデル取得も完了している。",
+        "nextStep": "必要なら Googleフォトとの半自動連携や、入力/出力フォルダ運用の改善を追加する。"
+      },
+      "links": [
+        {
+          "label": "Local README",
+          "kind": "path",
+          "target": "README-LOCAL.md"
+        },
+        {
+          "label": "Runner script",
+          "kind": "path",
+          "target": "run_realesrgan.py"
+        }
+      ],
+      "sourcePathLabel": "Downloads/realesrgan",
+      "metadataUpdatedAt": "2026-07-07T16:38:31.286Z",
+      "hasGitHubRepo": false,
+      "repoUrl": null,
+      "visibility": "local-only",
+      "git": {
+        "available": false,
+        "branch": null,
+        "dirty": false,
+        "lastCommitAt": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "archive-wardrobe",
+      "name": "Archive Wardrobe",
+      "kind": "web-app",
+      "stage": "in_progress",
+      "summary": "服の購入履歴、ワードローブ、インスピレーション、ほしい物をまとめる個人用PWA。",
+      "description": "Next.jsベースのローカルPWA。ダッシュボード、ワードローブ管理、インスピレーション保存、ウィッシュリスト、設定ページがある。",
+      "platforms": [
+        "web",
+        "pwa",
+        "mobile"
+      ],
+      "tags": [
+        "nextjs",
+        "pwa",
+        "fashion",
+        "wardrobe",
+        "expense-tracking"
+      ],
+      "usage": {
+        "primaryMode": "ローカルで開発サーバーを立ててブラウザから使う。",
+        "entrypoints": [
+          {
+            "label": "Dashboard",
+            "kind": "url",
+            "target": "http://localhost:3000/dashboard"
+          },
+          {
+            "label": "Wardrobe page",
+            "kind": "url",
+            "target": "http://localhost:3000/wardrobe"
+          },
+          {
+            "label": "Project README",
+            "kind": "path",
+            "target": "README.md"
+          }
+        ],
+        "quickStart": [
+          "npm install",
+          "npm run dev",
+          "ブラウザで http://localhost:3000/dashboard を開く"
+        ],
+        "commands": [
+          {
+            "label": "開発サーバー",
+            "command": "npm run dev"
+          },
+          {
+            "label": "本番ビルド",
+            "command": "npm run build"
+          },
+          {
+            "label": "本番起動",
+            "command": "npm run start"
+          }
+        ]
+      },
+      "development": {
+        "currentState": "画面実装は複数ページに分かれており、PWA設定も入っている。READMEはまだテンプレート寄りで、進捗や使い方の記録はこのファイルで補う前提。",
+        "nextStep": "再開時に、直近で触る画面や改善タスクをこのファイルへ追記する。"
+      },
+      "links": [
+        {
+          "label": "Root layout",
+          "kind": "path",
+          "target": "src/app/layout.tsx"
+        },
+        {
+          "label": "Dashboard page",
+          "kind": "path",
+          "target": "src/app/dashboard/page.tsx"
+        }
+      ],
+      "sourcePathLabel": "archive-wardrobe",
+      "metadataUpdatedAt": "2026-07-07T16:38:31.284Z",
+      "hasGitHubRepo": true,
+      "repoUrl": "https://github.com/MiyataMiyazawa/archive-wardrobe",
+      "visibility": "public",
+      "git": {
+        "available": true,
+        "branch": "master",
+        "dirty": true,
+        "lastCommitAt": "2026-04-20T18:58:36+09:00"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "project-workbench",
+      "name": "Project Workbench",
+      "kind": "web-app",
+      "stage": "in_progress",
+      "summary": "開発中プロジェクトとローカルツールの進捗、使い方、入口をスマホから確認するためのPWA。",
+      "description": "project-status を集約した registry を公開し、Vercel 上でモバイル向けに一覧・詳細表示する。",
+      "platforms": [
+        "web",
+        "pwa",
+        "mobile"
+      ],
+      "tags": [
+        "nextjs",
+        "pwa",
+        "dashboard",
+        "project-management",
+        "local-first"
+      ],
+      "usage": {
+        "primaryMode": "sync script で registry を更新し、Vercel に公開した PWA をスマホから見る。",
+        "entrypoints": [
+          {
+            "label": "Home",
+            "kind": "url",
+            "target": "https://project-workbench.vercel.app"
+          },
+          {
+            "label": "Registry sync",
+            "kind": "path",
+            "target": "scripts/sync-projects.mjs"
+          }
+        ],
+        "quickStart": [
+          "npm install",
+          "npm run sync:projects",
+          "npm run dev"
+        ],
+        "commands": [
+          {
+            "label": "sync registry",
+            "command": "npm run sync:projects"
+          },
+          {
+            "label": "dev server",
+            "command": "npm run dev"
+          },
+          {
+            "label": "production build",
+            "command": "npm run build"
+          }
+        ]
+      },
+      "development": {
+        "currentState": "anime-tracker と同系の Next.js / PWA 構成で、registry 駆動の台帳アプリとして構築中。",
+        "nextStep": "GitHub repo と Vercel を接続し、公開URLで確認する。"
+      },
+      "links": [
+        {
+          "label": "README",
+          "kind": "path",
+          "target": "README.md"
+        },
+        {
+          "label": "Sync config",
+          "kind": "path",
+          "target": "project-workbench.config.json"
+        }
+      ],
+      "sourcePathLabel": "project-workbench",
+      "metadataUpdatedAt": "2026-07-07T17:19:33.568Z",
+      "hasGitHubRepo": false,
+      "repoUrl": null,
+      "visibility": "local-only",
+      "git": {
+        "available": false,
+        "branch": null,
+        "dirty": false,
+        "lastCommitAt": null
+      }
+    }
+  ]
+}

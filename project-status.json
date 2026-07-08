@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "project-workbench",
+  "name": "Project Workbench",
+  "kind": "web-app",
+  "stage": "in_progress",
+  "summary": "開発中プロジェクトとローカルツールの進捗、使い方、入口をスマホから確認するためのPWA。",
+  "description": "project-status を集約した registry を公開し、Vercel 上でモバイル向けに一覧・詳細表示する。",
+  "platforms": ["web", "pwa", "mobile"],
+  "tags": ["nextjs", "pwa", "dashboard", "project-management", "local-first"],
+  "usage": {
+    "primaryMode": "sync script で registry を更新し、Vercel に公開した PWA をスマホから見る。",
+    "entrypoints": [
+      {
+        "label": "Home",
+        "kind": "url",
+        "target": "https://project-workbench.vercel.app"
+      },
+      {
+        "label": "Registry sync",
+        "kind": "path",
+        "target": "scripts/sync-projects.mjs"
+      }
+    ],
+    "quickStart": [
+      "npm install",
+      "npm run sync:projects",
+      "npm run dev"
+    ],
+    "commands": [
+      {
+        "label": "sync registry",
+        "command": "npm run sync:projects"
+      },
+      {
+        "label": "dev server",
+        "command": "npm run dev"
+      },
+      {
+        "label": "production build",
+        "command": "npm run build"
+      }
+    ]
+  },
+  "development": {
+    "currentState": "anime-tracker と同系の Next.js / PWA 構成で、registry 駆動の台帳アプリとして構築中。",
+    "nextStep": "GitHub repo と Vercel を接続し、公開URLで確認する。"
+  },
+  "links": [
+    {
+      "label": "README",
+      "kind": "path",
+      "target": "README.md"
+    },
+    {
+      "label": "Sync config",
+      "kind": "path",
+      "target": "project-workbench.config.json"
+    }
+  ]
+}
