@@ -13,10 +13,10 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/85 backdrop-blur-xl"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="mx-auto flex max-w-lg items-center justify-around px-4 py-3">
+      <div className="mx-auto flex max-w-lg items-center justify-around px-4 py-2.5">
         {items.map((item) => {
           const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
           const Icon = item.icon;
@@ -25,10 +25,10 @@ export default function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-w-24 flex-col items-center gap-1 rounded-2xl px-4 py-2 text-xs font-semibold transition-all ${
+              className={`flex min-w-24 flex-col items-center gap-1 rounded-md px-4 py-2 text-xs font-semibold transition ${
                 active
-                  ? "bg-amber-500 text-slate-950 shadow-[0_8px_30px_rgba(245,158,11,0.35)]"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-slate-950 text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-slate-950"
               }`}
             >
               <Icon />

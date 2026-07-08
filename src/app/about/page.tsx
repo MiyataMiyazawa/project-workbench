@@ -2,10 +2,10 @@ import { registry } from "@/lib/projects";
 
 export default function AboutPage() {
   return (
-    <div className="space-y-5">
-      <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-card sm:p-6">
-        <p className="label-eyebrow text-amber-700">Guide</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950">
+    <div className="space-y-3">
+      <section className="app-panel p-4 sm:p-5">
+        <p className="label-eyebrow text-slate-500">Guide</p>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
           どう運用するか
         </h1>
         <p className="mt-3 text-sm leading-7 text-slate-700">
@@ -15,8 +15,8 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-2">
-        <article className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card">
+      <section className="grid gap-3 xl:grid-cols-2">
+        <article className="app-panel p-4">
           <p className="label-eyebrow text-slate-500">Sync Flow</p>
           <ol className="mt-3 space-y-2 pl-5 text-sm leading-7 text-slate-700">
             <li>各プロジェクトで `project-status.json` を更新する</li>
@@ -26,7 +26,7 @@ export default function AboutPage() {
           </ol>
         </article>
 
-        <article className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card">
+        <article className="app-panel p-4">
           <p className="label-eyebrow text-slate-500">Current Registry</p>
           <dl className="mt-3 space-y-3 text-sm">
             <div>
@@ -46,7 +46,7 @@ export default function AboutPage() {
           </dl>
         </article>
 
-        <article className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card xl:col-span-2">
+        <article className="app-panel p-4 xl:col-span-2">
           <p className="label-eyebrow text-slate-500">Recommended Commands</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
@@ -55,7 +55,7 @@ export default function AboutPage() {
               "npm run dev",
               "npm run build",
             ].map((command) => (
-              <div key={command} className="rounded-2xl bg-slate-950 p-3 text-white">
+              <div key={command} className="rounded-md bg-slate-950 p-3 text-white">
                 <p className="break-all font-mono text-sm">{command}</p>
               </div>
             ))}

@@ -44,48 +44,42 @@ export default function DashboardClient({
     return matchesStage && matchesQuery;
   });
 
-  const featuredProjects = projects.filter(
-    (project) => project.stage === "usable" || project.stage === "in_progress"
-  );
-
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-[28px] border border-amber-200/15 bg-slate-950 px-5 py-6 text-white shadow-hero sm:px-7">
-        <div className="absolute" />
-        <p className="label-eyebrow text-amber-200/80">project radar</p>
-        <h1 className="mt-2 text-4xl font-black tracking-tight brand-text sm:text-5xl">
-          Project Workbench
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-200/80 sm:text-base">
-          開発中のもの、今すぐ使えるもの、使い方を忘れがちなローカルツールをひとまとめにする
-          PWA。`project-status` を更新しておけば、スマホから現在地をすぐ見返せる。
-        </p>
+    <div className="space-y-3">
+      <section className="app-panel px-3 py-3 sm:px-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="label-eyebrow text-slate-500">Project Workbench</p>
+            <h1 className="mt-1 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+              プロジェクト一覧
+            </h1>
+            <p className="mt-1 text-xs text-slate-500">
+              updated {new Date(generatedAt).toLocaleString("ja-JP")}
+            </p>
+          </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <MetricCard label="全プロジェクト" value={String(projects.length)} />
-          <MetricCard label="使える" value={String(stageCounts.usable)} />
-          <MetricCard label="開発中" value={String(stageCounts.in_progress)} />
-          <MetricCard label="保留" value={String(stageCounts.paused)} />
+          <div className="grid grid-cols-4 gap-1.5 sm:min-w-80">
+            <StatChip label="All" value={projects.length} />
+            <StatChip label="Usable" value={stageCounts.usable} />
+            <StatChip label="Dev" value={stageCounts.in_progress} />
+            <StatChip label="Hold" value={stageCounts.paused} />
+          </div>
         </div>
-
-        <p className="mt-4 text-xs text-slate-300/75">
-          registry updated: {new Date(generatedAt).toLocaleString("ja-JP")}
-        </p>
       </section>
 
-      <section className="rounded-[24px] border border-white/10 bg-white/70 p-4 shadow-card backdrop-blur sm:p-5">
+      <section className="app-panel p-3">
         <label className="block">
-          <span className="label-eyebrow">search</span>
+          <span className="sr-only">検索</span>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="名前、タグ、説明、フォルダ名で検索"
-            className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+            placeholder="検索: 名前、タグ、説明、フォルダ"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
         </label>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-0.5">
           <StageFilter
             label="すべて"
             active={stageFilter === "all"}
@@ -102,144 +96,84 @@ export default function DashboardClient({
         </div>
       </section>
 
-      {deferredQuery.length === 0 && stageFilter === "all" && featuredProjects.length > 0 && (
-        <section className="space-y-3">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="label-eyebrow">featured</p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
-                今見たいもの
-              </h2>
-            </div>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {featuredProjects.slice(0, 2).map((project) => (
-              <Link
-                key={project.id}
-                href={`/projects/${project.id}`}
-                className="group rounded-[24px] border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="label-eyebrow">{kindLabels[project.kind]}</p>
-                    <h3 className="mt-1 text-xl font-black tracking-tight text-slate-950">
-                      {project.name}
-                    </h3>
-                  </div>
-                  <span className={`status-pill status-${project.stage}`}>
-                    {stageLabels[project.stage]}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{project.summary}</p>
-                <p className="mt-3 text-xs text-slate-500">next: {project.development.nextStep}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="space-y-3">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="label-eyebrow">projects</p>
-            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
-              {filteredProjects.length}件
-            </h2>
-          </div>
-          <p className="text-xs text-slate-500">source of truth: each `project-status.json`</p>
+      <section className="app-panel overflow-hidden">
+        <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2">
+          <h2 className="text-sm font-semibold text-slate-900">Projects</h2>
+          <p className="text-xs text-slate-500">{filteredProjects.length}件</p>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="hidden grid-cols-[minmax(0,1.15fr)_7rem_6.5rem_minmax(0,1.4fr)_5rem] gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 sm:grid">
+          <span>name</span>
+          <span>stage</span>
+          <span>type</span>
+          <span>summary</span>
+          <span className="text-right">git</span>
+        </div>
+
+        <div className="divide-y divide-slate-200">
           {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="label-eyebrow">{kindLabels[project.kind]}</p>
-                  <h3 className="mt-1 text-xl font-black tracking-tight text-slate-950">
-                    {project.name}
-                  </h3>
-                </div>
-                <span className={`status-pill status-${project.stage}`}>
-                  {stageLabels[project.stage]}
-                </span>
-              </div>
-
-              <p className="mt-3 text-sm leading-6 text-slate-700">{project.summary}</p>
-              <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500">
-                {project.description ?? project.development.currentState}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 5).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-
-              <dl className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-sm">
-                <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
-                    source
-                  </dt>
-                  <dd className="mt-1 break-all text-slate-700">{project.sourcePathLabel}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
-                    git
-                  </dt>
-                  <dd className="mt-1 text-slate-700">{formatGitStatus(project)}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
-                    next
-                  </dt>
-                  <dd className="mt-1 text-slate-700">{project.development.nextStep}</dd>
-                </div>
-              </dl>
-
-              <div className="mt-5 flex items-center justify-between gap-3">
-                <Link
-                  href={`/projects/${project.id}`}
-                  className="rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-amber-500 hover:text-slate-950"
-                >
-                  詳細を見る
-                </Link>
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs font-semibold text-amber-700 hover:text-amber-900"
-                  >
-                    GitHub →
-                  </a>
-                ) : (
-                  <span className="text-xs text-slate-400">local only</span>
-                )}
-              </div>
-            </article>
+            <ProjectRow key={project.id} project={project} />
           ))}
         </div>
+
+        {filteredProjects.length === 0 && (
+          <div className="px-3 py-8 text-center text-sm text-slate-500">
+            条件に合うプロジェクトはありません。
+          </div>
+        )}
       </section>
     </div>
   );
 }
 
-function MetricCard({ label, value }: { label: string; value: string }) {
+function StatChip({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/8 px-4 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
-        {label}
-      </p>
-      <p className="mt-2 text-3xl font-black tracking-tight">{value}</p>
+    <div className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-right">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">{label}</p>
+      <p className="text-base font-semibold tabular-nums text-slate-950">{value}</p>
     </div>
+  );
+}
+
+function ProjectRow({ project }: { project: ProjectRecord }) {
+  const gitStatus = formatGitStatus(project);
+
+  return (
+    <Link
+      href={`/projects/${project.id}`}
+      className="block px-3 py-3 transition hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+    >
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1.15fr)_7rem_6.5rem_minmax(0,1.4fr)_5rem] sm:items-center sm:gap-3">
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-2 sm:block">
+            <h3 className="truncate text-sm font-semibold text-slate-950">{project.name}</h3>
+            <span className={`status-pill status-${project.stage} shrink-0 sm:hidden`}>
+              {stageLabels[project.stage]}
+            </span>
+          </div>
+          <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-slate-600 sm:hidden">
+            {project.summary}
+          </p>
+        </div>
+
+        <span className={`status-pill status-${project.stage} hidden w-fit sm:inline-flex`}>
+          {stageLabels[project.stage]}
+        </span>
+
+        <span className="hidden truncate text-xs text-slate-500 sm:block">
+          {kindLabels[project.kind]}
+        </span>
+
+        <p className="hidden truncate text-xs text-slate-600 sm:block">{project.summary}</p>
+
+        <span className="hidden truncate text-right text-xs text-slate-500 sm:block">{gitStatus}</span>
+      </div>
+
+      <div className="mt-1 flex items-center justify-between gap-3 text-xs text-slate-500 sm:hidden">
+        <span>{kindLabels[project.kind]}</span>
+        <span className="truncate text-right">{gitStatus}</span>
+      </div>
+    </Link>
   );
 }
 
@@ -256,10 +190,10 @@ function StageFilter({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${
+      className={`shrink-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
         active
-          ? "border-amber-500 bg-amber-500 text-slate-950"
-          : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:text-slate-950"
+          ? "border-slate-950 bg-slate-950 text-white"
+          : "border-slate-300 bg-white text-slate-600 hover:border-slate-500 hover:text-slate-950"
       }`}
     >
       {label}

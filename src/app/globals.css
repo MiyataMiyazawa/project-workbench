@@ -1,27 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffaf4;
+  --background: #f6f7f9;
   --foreground: #111827;
   --card: #ffffff;
-  --card-soft: #fff5e8;
-  --border: #eadfd1;
-  --border-strong: #d7c6b2;
-  --accent: #f59e0b;
-  --accent-strong: #ea580c;
+  --card-soft: #f3f5f8;
+  --border: #d9dee7;
+  --border-strong: #b7c0cf;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
   --teal: #0f766e;
   --muted: #6b7280;
   --success: #059669;
   --danger: #dc2626;
   --shadow-card:
-    0 8px 20px -12px rgba(15, 23, 42, 0.24),
-    0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover:
-    0 18px 40px -20px rgba(245, 158, 11, 0.35),
-    0 8px 18px -12px rgba(15, 23, 42, 0.2);
-  --shadow-hero:
-    0 20px 50px -22px rgba(245, 158, 11, 0.52),
-    0 12px 26px -18px rgba(15, 23, 42, 0.25);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 1px 1px rgba(15, 23, 42, 0.04);
 }
 
 @theme inline {
@@ -42,10 +36,7 @@
 }
 
 html {
-  background:
-    radial-gradient(ellipse 60% 30% at 20% -5%, rgba(245, 158, 11, 0.14), transparent 60%),
-    radial-gradient(ellipse 40% 25% at 95% 5%, rgba(20, 184, 166, 0.08), transparent 60%),
-    var(--background);
+  background: var(--background);
 }
 
 body {
@@ -59,14 +50,6 @@ a {
   text-decoration: none;
 }
 
-.brand-text {
-  background: linear-gradient(135deg, #fef3c7 0%, #f59e0b 44%, #f97316 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
 .label-eyebrow {
   font-size: 10px;
   font-weight: 700;
@@ -78,18 +61,20 @@ a {
   box-shadow: var(--shadow-card);
 }
 
-.shadow-card-hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-.shadow-hero {
-  box-shadow: var(--shadow-hero);
+.app-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
 }
 
 .status-pill {
-  border-radius: 999px;
-  padding: 0.35rem 0.65rem;
-  font-size: 11px;
+  align-items: center;
+  border-radius: 4px;
+  display: inline-flex;
+  line-height: 1;
+  padding: 0.25rem 0.4rem;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -101,9 +86,9 @@ a {
 }
 
 .status-in_progress {
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(245, 158, 11, 0.24);
-  color: #b45309;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #1d4ed8;
 }
 
 .status-setup {
@@ -113,9 +98,9 @@ a {
 }
 
 .status-planned {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  color: #4338ca;
+  background: rgba(100, 116, 139, 0.1);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  color: #475569;
 }
 
 .status-paused {
