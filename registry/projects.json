@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T03:35:19.400Z",
+  "generatedAt": "2026-07-08T04:06:38.548Z",
   "projectCount": 4,
   "projects": [
     {
@@ -291,7 +291,7 @@
           {
             "label": "Home",
             "kind": "url",
-            "target": "https://project-workbench.vercel.app"
+            "target": "https://project-workbench-phi.vercel.app"
           },
           {
             "label": "Registry sync",
@@ -336,15 +336,15 @@
         }
       ],
       "sourcePathLabel": "project-workbench",
-      "metadataUpdatedAt": "2026-07-07T17:19:33.568Z",
-      "hasGitHubRepo": false,
-      "repoUrl": null,
-      "visibility": "local-only",
+      "metadataUpdatedAt": "2026-07-08T04:06:23.779Z",
+      "hasGitHubRepo": true,
+      "repoUrl": "https://github.com/MiyataMiyazawa/project-workbench",
+      "visibility": "public",
       "git": {
-        "available": false,
-        "branch": null,
-        "dirty": false,
-        "lastCommitAt": null
+        "available": true,
+        "branch": "main",
+        "dirty": true,
+        "lastCommitAt": "2026-07-08T12:37:46+09:00"
       }
     }
   ]

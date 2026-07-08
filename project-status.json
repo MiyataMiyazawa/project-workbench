@@ -14,7 +14,7 @@
       {
         "label": "Home",
         "kind": "url",
-        "target": "https://project-workbench.vercel.app"
+        "target": "https://project-workbench-phi.vercel.app"
       },
       {
         "label": "Registry sync",
